@@ -1,0 +1,5 @@
+../STM32_WPAN/App/p2p_server_app.c:104:6:P2P_SERVER_Notification	16	static
+../STM32_WPAN/App/p2p_server_app.c:170:6:P2P_SERVER_APP_EvtRx	16	static
+../STM32_WPAN/App/p2p_server_app.c:207:6:P2P_SERVER_APP_Init	8	static
+../STM32_WPAN/App/p2p_server_app.c:233:13:P2P_SERVER_Switch_c_SendNotification	24	static
+../STM32_WPAN/App/p2p_server_app.c:280:13:P2P_SERVER_APP_LED_BUTTON_context_Init	4	static

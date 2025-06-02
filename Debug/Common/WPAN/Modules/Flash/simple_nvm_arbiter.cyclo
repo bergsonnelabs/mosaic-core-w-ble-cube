@@ -1,0 +1,12 @@
+/Users/jonathanfiene/STM32Cube/Repository/STM32Cube_FW_WBA_V1.6.1/Projects/Common/WPAN/Modules/Flash/simple_nvm_arbiter.c:228:20:SNVMA_Init	30
+/Users/jonathanfiene/STM32Cube/Repository/STM32Cube_FW_WBA_V1.6.1/Projects/Common/WPAN/Modules/Flash/simple_nvm_arbiter.c:421:20:SNVMA_Register	18
+/Users/jonathanfiene/STM32Cube/Repository/STM32Cube_FW_WBA_V1.6.1/Projects/Common/WPAN/Modules/Flash/simple_nvm_arbiter.c:532:20:SNVMA_Restore	17
+/Users/jonathanfiene/STM32Cube/Repository/STM32Cube_FW_WBA_V1.6.1/Projects/Common/WPAN/Modules/Flash/simple_nvm_arbiter.c:654:20:SNVMA_Write	7
+/Users/jonathanfiene/STM32Cube/Repository/STM32Cube_FW_WBA_V1.6.1/Projects/Common/WPAN/Modules/Flash/simple_nvm_arbiter.c:767:6:SNVMA_FlashManagerCallback	45
+/Users/jonathanfiene/STM32Cube/Repository/STM32Cube_FW_WBA_V1.6.1/Projects/Common/WPAN/Modules/Flash/simple_nvm_arbiter.c:1471:9:IsHeaderOk	17
+/Users/jonathanfiene/STM32Cube/Repository/STM32Cube_FW_WBA_V1.6.1/Projects/Common/WPAN/Modules/Flash/simple_nvm_arbiter.c:1526:9:IsCrcOk	19
+/Users/jonathanfiene/STM32Cube/Repository/STM32Cube_FW_WBA_V1.6.1/Projects/Common/WPAN/Modules/Flash/simple_nvm_arbiter.c:1686:9:IsSameContent	4
+/Users/jonathanfiene/STM32Cube/Repository/STM32Cube_FW_WBA_V1.6.1/Projects/Common/WPAN/Modules/Flash/simple_nvm_arbiter.c:1704:19:GetNewestBank	3
+/Users/jonathanfiene/STM32Cube/Repository/STM32Cube_FW_WBA_V1.6.1/Projects/Common/WPAN/Modules/Flash/simple_nvm_arbiter.c:1726:9:EraseSector	7
+/Users/jonathanfiene/STM32Cube/Repository/STM32Cube_FW_WBA_V1.6.1/Projects/Common/WPAN/Modules/Flash/simple_nvm_arbiter.c:1764:17:StartFlashWrite	9
+/Users/jonathanfiene/STM32Cube/Repository/STM32Cube_FW_WBA_V1.6.1/Projects/Common/WPAN/Modules/Flash/simple_nvm_arbiter.c:1868:6:InvokeBufferCallback	6
