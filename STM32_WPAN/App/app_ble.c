@@ -34,8 +34,10 @@
 #include "blestack.h"
 #include "nvm.h"
 #include "simple_nvm_arbiter.h"
-#include "p2p_server.h"
-#include "p2p_server_app.h"
+#include "system.h"
+#include "system_app.h"
+#include "control.h"
+#include "control_app.h"
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 
@@ -184,14 +186,15 @@ static uint8_t a_BLE_CfgIrValue[16];
 /* Encryption root key used to derive LTK(Legacy) and CSRK */
 static uint8_t a_BLE_CfgErValue[16];
 static BleApplicationContext_t bleAppContext;
-P2P_SERVER_APP_ConnHandleNotEvt_t P2P_SERVERHandleNotification;
+SYSTEM_APP_ConnHandleNotEvt_t SYSTEMHandleNotification;
+CONTROL_APP_ConnHandleNotEvt_t CONTROLHandleNotification;
 
 static char a_GapDeviceName[] = {  'S', 'T', 'M', '3', '2', 'W', 'B', 'A' }; /* Gap Device Name */
 
 /* Advertising Data */
-uint8_t a_AdvData[15] =
+uint8_t a_AdvData[21] =
 {
-  9, AD_TYPE_COMPLETE_LOCAL_NAME, 'S', 'T', 'M', '3', '2', 'W', 'B', 'A',  /* Complete name */
+  15, AD_TYPE_COMPLETE_LOCAL_NAME, 'B', 'E', 'R', 'G', 'S', 'O', 'N', 'N', 'E', '_', 'R', 'I', 'N', 'G',  /* Complete name */
   4, AD_TYPE_MANUFACTURER_SPECIFIC_DATA, 0x30, 0x00, 0x00 /*  */,
 };
 uint64_t buffer_nvm[CFG_BLEPLAT_NVM_MAX_SIZE] = {0};
@@ -307,7 +310,8 @@ void APP_BLE_Init(void)
     /* Initialize Services and Characteristics. */
     LOG_INFO_APP("\n");
     LOG_INFO_APP("Services and Characteristics creation\n");
-    P2P_SERVER_APP_Init();
+    SYSTEM_APP_Init();
+    CONTROL_APP_Init();
     LOG_INFO_APP("End of Services and Characteristics creation\n");
     LOG_INFO_APP("\n");
 
@@ -374,9 +378,12 @@ SVCCTL_UserEvtFlowStatus_t SVCCTL_App_Notification(void *p_Pckt)
       /* USER CODE BEGIN EVT_DISCONN_COMPLETE_1 */
 
       /* USER CODE END EVT_DISCONN_COMPLETE_1 */
-      P2P_SERVERHandleNotification.EvtOpcode = P2P_SERVER_DISCON_HANDLE_EVT;
-      P2P_SERVERHandleNotification.ConnectionHandle = p_disconnection_complete_event->Connection_Handle;
-      P2P_SERVER_APP_EvtRx(&P2P_SERVERHandleNotification);
+      SYSTEMHandleNotification.EvtOpcode = SYSTEM_DISCON_HANDLE_EVT;
+      CONTROLHandleNotification.EvtOpcode = CONTROL_DISCON_HANDLE_EVT;
+      SYSTEMHandleNotification.ConnectionHandle = p_disconnection_complete_event->Connection_Handle;
+      CONTROLHandleNotification.ConnectionHandle = p_disconnection_complete_event->Connection_Handle;
+      SYSTEM_APP_EvtRx(&SYSTEMHandleNotification);
+      CONTROL_APP_EvtRx(&CONTROLHandleNotification);
       /* USER CODE BEGIN EVT_DISCONN_COMPLETE */
       APP_BLE_Procedure_Gap_Peripheral(PROC_GAP_PERIPH_ADVERTISE_START_FAST);
       UTIL_TIMER_StartWithPeriod(&bleAppContext.Advertising_mgr_timer_Id, ADV_TIMEOUT_MS);
@@ -471,9 +478,12 @@ SVCCTL_UserEvtFlowStatus_t SVCCTL_App_Notification(void *p_Pckt)
           }
           bleAppContext.BleApplicationContext_legacy.connectionHandle = p_enhanced_conn_complete->Connection_Handle;
 
-          P2P_SERVERHandleNotification.EvtOpcode = P2P_SERVER_CONN_HANDLE_EVT;
-          P2P_SERVERHandleNotification.ConnectionHandle = p_enhanced_conn_complete->Connection_Handle;
-          P2P_SERVER_APP_EvtRx(&P2P_SERVERHandleNotification);
+          SYSTEMHandleNotification.EvtOpcode = SYSTEM_CONN_HANDLE_EVT;
+          CONTROLHandleNotification.EvtOpcode = CONTROL_CONN_HANDLE_EVT;
+          SYSTEMHandleNotification.ConnectionHandle = p_enhanced_conn_complete->Connection_Handle;
+          CONTROLHandleNotification.ConnectionHandle = p_enhanced_conn_complete->Connection_Handle;
+          SYSTEM_APP_EvtRx(&SYSTEMHandleNotification);
+          CONTROL_APP_EvtRx(&CONTROLHandleNotification);
           /* USER CODE BEGIN HCI_EVT_LE_ENHANCED_CONN_COMPLETE */
           UTIL_TIMER_Stop(&(bleAppContext.Advertising_mgr_timer_Id));
           /* USER CODE END HCI_EVT_LE_ENHANCED_CONN_COMPLETE */
@@ -513,9 +523,12 @@ SVCCTL_UserEvtFlowStatus_t SVCCTL_App_Notification(void *p_Pckt)
           }
           bleAppContext.BleApplicationContext_legacy.connectionHandle = p_conn_complete->Connection_Handle;
 
-          P2P_SERVERHandleNotification.EvtOpcode = P2P_SERVER_CONN_HANDLE_EVT;
-          P2P_SERVERHandleNotification.ConnectionHandle = p_conn_complete->Connection_Handle;
-          P2P_SERVER_APP_EvtRx(&P2P_SERVERHandleNotification);
+          SYSTEMHandleNotification.EvtOpcode = SYSTEM_CONN_HANDLE_EVT;
+          CONTROLHandleNotification.EvtOpcode = CONTROL_CONN_HANDLE_EVT;
+          SYSTEMHandleNotification.ConnectionHandle = p_conn_complete->Connection_Handle;
+          CONTROLHandleNotification.ConnectionHandle = p_conn_complete->Connection_Handle;
+          SYSTEM_APP_EvtRx(&SYSTEMHandleNotification);
+          CONTROL_APP_EvtRx(&CONTROLHandleNotification);
           /* USER CODE BEGIN HCI_EVT_LE_CONN_COMPLETE */
           /* The connection is done, there is no need anymore to schedule the LP ADV */
           UTIL_TIMER_Stop(&(bleAppContext.Advertising_mgr_timer_Id));

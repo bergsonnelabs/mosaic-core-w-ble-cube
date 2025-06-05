@@ -79,7 +79,7 @@ int main(void)
 {
 
   /* USER CODE BEGIN 1 */
-uint8_t steps = 0;
+
   /* USER CODE END 1 */
 
   /* MCU Configuration--------------------------------------------------------*/
@@ -127,9 +127,8 @@ uint8_t steps = 0;
     MX_APPE_Process();
 
     /* USER CODE BEGIN 3 */
-    HAL_GPIO_TogglePin(GPIOA,GPIO_PIN_5);
-    steps++;
-    HAL_Delay(100);
+//    HAL_GPIO_TogglePin(GPIOA,GPIO_PIN_5);
+//    HAL_Delay(100);
 
   }
   /* USER CODE END 3 */

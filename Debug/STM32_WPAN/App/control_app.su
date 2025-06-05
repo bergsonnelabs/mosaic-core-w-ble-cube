@@ -1,0 +1,4 @@
+../STM32_WPAN/App/control_app.c:94:6:CONTROL_Notification	16	static
+../STM32_WPAN/App/control_app.c:183:6:CONTROL_APP_EvtRx	16	static
+../STM32_WPAN/App/control_app.c:220:6:CONTROL_APP_Init	8	static
+../STM32_WPAN/App/control_app.c:240:13:CONTROL_Mode_SendNotification	24	static

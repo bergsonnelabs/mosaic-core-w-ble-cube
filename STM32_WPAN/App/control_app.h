@@ -1,9 +1,9 @@
 /* USER CODE BEGIN Header */
 /**
   ******************************************************************************
-  * @file    P2P_Server.h
+  * @file    Control_app.h
   * @author  MCD Application Team
-  * @brief   Header for P2P_Server.c
+  * @brief   Header for Control_app.c
   ******************************************************************************
   * @attention
   *
@@ -19,8 +19,8 @@
 /* USER CODE END Header */
 
 /* Define to prevent recursive inclusion -------------------------------------*/
-#ifndef P2P_SERVER_H
-#define P2P_SERVER_H
+#ifndef CONTROL_APP_H
+#define CONTROL_APP_H
 
 #ifdef __cplusplus
 extern "C" {
@@ -31,56 +31,28 @@ extern "C" {
 
 /* USER CODE END Includes */
 
-/* Exported defines ----------------------------------------------------------*/
-/* USER CODE BEGIN ED */
-
-/* USER CODE END ED */
-
 /* Exported types ------------------------------------------------------------*/
 typedef enum
 {
-  P2P_SERVER_LED_C,
-  P2P_SERVER_SWITCH_C,
-  /* USER CODE BEGIN Service1_CharOpcode_t */
+  CONTROL_CONN_HANDLE_EVT,
+  CONTROL_DISCON_HANDLE_EVT,
 
-  /* USER CODE END Service1_CharOpcode_t */
-  P2P_SERVER_CHAROPCODE_LAST
-} P2P_SERVER_CharOpcode_t;
+  /* USER CODE BEGIN Service2_OpcodeNotificationEvt_t */
 
-typedef enum
-{
-  P2P_SERVER_LED_C_READ_EVT,
-  P2P_SERVER_LED_C_WRITE_NO_RESP_EVT,
-  P2P_SERVER_SWITCH_C_NOTIFY_ENABLED_EVT,
-  P2P_SERVER_SWITCH_C_NOTIFY_DISABLED_EVT,
-  /* USER CODE BEGIN Service1_OpcodeEvt_t */
+  /* USER CODE END Service2_OpcodeNotificationEvt_t */
 
-  /* USER CODE END Service1_OpcodeEvt_t */
-  P2P_SERVER_BOOT_REQUEST_EVT
-} P2P_SERVER_OpcodeEvt_t;
+  CONTROL_LAST_EVT,
+} CONTROL_APP_OpcodeNotificationEvt_t;
 
 typedef struct
 {
-  uint8_t *p_Payload;
-  uint8_t Length;
+  CONTROL_APP_OpcodeNotificationEvt_t          EvtOpcode;
+  uint16_t                                 ConnectionHandle;
 
-  /* USER CODE BEGIN Service1_Data_t */
+  /* USER CODE BEGIN CONTROL_APP_ConnHandleNotEvt_t */
 
-  /* USER CODE END Service1_Data_t */
-} P2P_SERVER_Data_t;
-
-typedef struct
-{
-  P2P_SERVER_OpcodeEvt_t       EvtOpcode;
-  P2P_SERVER_Data_t             DataTransfered;
-  uint16_t                ConnectionHandle;
-  uint16_t                AttributeHandle;
-  uint8_t                 ServiceInstance;
-  /* USER CODE BEGIN Service1_NotificationEvt_t */
-
-  /* USER CODE END Service1_NotificationEvt_t */
-} P2P_SERVER_NotificationEvt_t;
-
+  /* USER CODE END CONTROL_APP_ConnHandleNotEvt_t */
+} CONTROL_APP_ConnHandleNotEvt_t;
 /* USER CODE BEGIN ET */
 
 /* USER CODE END ET */
@@ -101,9 +73,8 @@ typedef struct
 /* USER CODE END EM */
 
 /* Exported functions prototypes ---------------------------------------------*/
-void P2P_SERVER_Init(void);
-void P2P_SERVER_Notification(P2P_SERVER_NotificationEvt_t *p_Notification);
-tBleStatus P2P_SERVER_UpdateValue(P2P_SERVER_CharOpcode_t CharOpcode, P2P_SERVER_Data_t *pData);
+void CONTROL_APP_Init(void);
+void CONTROL_APP_EvtRx(CONTROL_APP_ConnHandleNotEvt_t *p_Notification);
 /* USER CODE BEGIN EFP */
 
 /* USER CODE END EFP */
@@ -112,4 +83,4 @@ tBleStatus P2P_SERVER_UpdateValue(P2P_SERVER_CharOpcode_t CharOpcode, P2P_SERVER
 }
 #endif
 
-#endif /*P2P_SERVER_H */
+#endif /*CONTROL_APP_H */

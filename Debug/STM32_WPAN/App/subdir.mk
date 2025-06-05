@@ -6,18 +6,24 @@
 # Add inputs and outputs from these tool invocations to the build variables 
 C_SRCS += \
 ../STM32_WPAN/App/app_ble.c \
-../STM32_WPAN/App/p2p_server.c \
-../STM32_WPAN/App/p2p_server_app.c 
+../STM32_WPAN/App/control.c \
+../STM32_WPAN/App/control_app.c \
+../STM32_WPAN/App/system.c \
+../STM32_WPAN/App/system_app.c 
 
 OBJS += \
 ./STM32_WPAN/App/app_ble.o \
-./STM32_WPAN/App/p2p_server.o \
-./STM32_WPAN/App/p2p_server_app.o 
+./STM32_WPAN/App/control.o \
+./STM32_WPAN/App/control_app.o \
+./STM32_WPAN/App/system.o \
+./STM32_WPAN/App/system_app.o 
 
 C_DEPS += \
 ./STM32_WPAN/App/app_ble.d \
-./STM32_WPAN/App/p2p_server.d \
-./STM32_WPAN/App/p2p_server_app.d 
+./STM32_WPAN/App/control.d \
+./STM32_WPAN/App/control_app.d \
+./STM32_WPAN/App/system.d \
+./STM32_WPAN/App/system_app.d 
 
 
 # Each subdirectory must supply rules for building sources it contributes
@@ -27,7 +33,7 @@ STM32_WPAN/App/%.o STM32_WPAN/App/%.su STM32_WPAN/App/%.cyclo: ../STM32_WPAN/App
 clean: clean-STM32_WPAN-2f-App
 
 clean-STM32_WPAN-2f-App:
-	-$(RM) ./STM32_WPAN/App/app_ble.cyclo ./STM32_WPAN/App/app_ble.d ./STM32_WPAN/App/app_ble.o ./STM32_WPAN/App/app_ble.su ./STM32_WPAN/App/p2p_server.cyclo ./STM32_WPAN/App/p2p_server.d ./STM32_WPAN/App/p2p_server.o ./STM32_WPAN/App/p2p_server.su ./STM32_WPAN/App/p2p_server_app.cyclo ./STM32_WPAN/App/p2p_server_app.d ./STM32_WPAN/App/p2p_server_app.o ./STM32_WPAN/App/p2p_server_app.su
+	-$(RM) ./STM32_WPAN/App/app_ble.cyclo ./STM32_WPAN/App/app_ble.d ./STM32_WPAN/App/app_ble.o ./STM32_WPAN/App/app_ble.su ./STM32_WPAN/App/control.cyclo ./STM32_WPAN/App/control.d ./STM32_WPAN/App/control.o ./STM32_WPAN/App/control.su ./STM32_WPAN/App/control_app.cyclo ./STM32_WPAN/App/control_app.d ./STM32_WPAN/App/control_app.o ./STM32_WPAN/App/control_app.su ./STM32_WPAN/App/system.cyclo ./STM32_WPAN/App/system.d ./STM32_WPAN/App/system.o ./STM32_WPAN/App/system.su ./STM32_WPAN/App/system_app.cyclo ./STM32_WPAN/App/system_app.d ./STM32_WPAN/App/system_app.o ./STM32_WPAN/App/system_app.su
 
 .PHONY: clean-STM32_WPAN-2f-App
 

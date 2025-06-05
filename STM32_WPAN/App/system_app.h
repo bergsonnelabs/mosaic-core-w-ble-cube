@@ -1,9 +1,9 @@
 /* USER CODE BEGIN Header */
 /**
   ******************************************************************************
-  * @file    P2P_Server_app.h
+  * @file    System_app.h
   * @author  MCD Application Team
-  * @brief   Header for P2P_Server_app.c
+  * @brief   Header for System_app.c
   ******************************************************************************
   * @attention
   *
@@ -19,8 +19,8 @@
 /* USER CODE END Header */
 
 /* Define to prevent recursive inclusion -------------------------------------*/
-#ifndef P2P_SERVER_APP_H
-#define P2P_SERVER_APP_H
+#ifndef SYSTEM_APP_H
+#define SYSTEM_APP_H
 
 #ifdef __cplusplus
 extern "C" {
@@ -34,25 +34,25 @@ extern "C" {
 /* Exported types ------------------------------------------------------------*/
 typedef enum
 {
-  P2P_SERVER_CONN_HANDLE_EVT,
-  P2P_SERVER_DISCON_HANDLE_EVT,
+  SYSTEM_CONN_HANDLE_EVT,
+  SYSTEM_DISCON_HANDLE_EVT,
 
   /* USER CODE BEGIN Service1_OpcodeNotificationEvt_t */
 
   /* USER CODE END Service1_OpcodeNotificationEvt_t */
 
-  P2P_SERVER_LAST_EVT,
-} P2P_SERVER_APP_OpcodeNotificationEvt_t;
+  SYSTEM_LAST_EVT,
+} SYSTEM_APP_OpcodeNotificationEvt_t;
 
 typedef struct
 {
-  P2P_SERVER_APP_OpcodeNotificationEvt_t          EvtOpcode;
+  SYSTEM_APP_OpcodeNotificationEvt_t          EvtOpcode;
   uint16_t                                 ConnectionHandle;
 
-  /* USER CODE BEGIN P2P_SERVER_APP_ConnHandleNotEvt_t */
+  /* USER CODE BEGIN SYSTEM_APP_ConnHandleNotEvt_t */
 
-  /* USER CODE END P2P_SERVER_APP_ConnHandleNotEvt_t */
-} P2P_SERVER_APP_ConnHandleNotEvt_t;
+  /* USER CODE END SYSTEM_APP_ConnHandleNotEvt_t */
+} SYSTEM_APP_ConnHandleNotEvt_t;
 /* USER CODE BEGIN ET */
 
 /* USER CODE END ET */
@@ -73,8 +73,8 @@ typedef struct
 /* USER CODE END EM */
 
 /* Exported functions prototypes ---------------------------------------------*/
-void P2P_SERVER_APP_Init(void);
-void P2P_SERVER_APP_EvtRx(P2P_SERVER_APP_ConnHandleNotEvt_t *p_Notification);
+void SYSTEM_APP_Init(void);
+void SYSTEM_APP_EvtRx(SYSTEM_APP_ConnHandleNotEvt_t *p_Notification);
 /* USER CODE BEGIN EFP */
 
 /* USER CODE END EFP */
@@ -83,4 +83,4 @@ void P2P_SERVER_APP_EvtRx(P2P_SERVER_APP_ConnHandleNotEvt_t *p_Notification);
 }
 #endif
 
-#endif /*P2P_SERVER_APP_H */
+#endif /*SYSTEM_APP_H */

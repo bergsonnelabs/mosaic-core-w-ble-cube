@@ -114,7 +114,8 @@ STM32_WPAN/App/app_ble.o: ../STM32_WPAN/App/app_ble.c ../Core/Inc/main.h \
  /Users/jonathanfiene/STM32Cube/Repository/STM32Cube_FW_WBA_V1.6.1/Projects/Common/WPAN/Modules/utilities_common.h \
  ../System/Config/Flash/simple_nvm_arbiter_conf.h \
  /Users/jonathanfiene/STM32Cube/Repository/STM32Cube_FW_WBA_V1.6.1/Projects/Common/WPAN/Modules/Flash/simple_nvm_arbiter_common.h \
- ../STM32_WPAN/App/p2p_server.h ../STM32_WPAN/App/p2p_server_app.h
+ ../STM32_WPAN/App/system.h ../STM32_WPAN/App/system_app.h \
+ ../STM32_WPAN/App/control.h ../STM32_WPAN/App/control_app.h
 ../Core/Inc/main.h:
 /Users/jonathanfiene/STM32Cube/Repository/STM32Cube_FW_WBA_V1.6.1/Drivers/STM32WBAxx_HAL_Driver/Inc/stm32wbaxx_hal.h:
 ../Core/Inc/stm32wbaxx_hal_conf.h:
@@ -236,5 +237,7 @@ STM32_WPAN/App/app_ble.o: ../STM32_WPAN/App/app_ble.c ../Core/Inc/main.h \
 /Users/jonathanfiene/STM32Cube/Repository/STM32Cube_FW_WBA_V1.6.1/Projects/Common/WPAN/Modules/utilities_common.h:
 ../System/Config/Flash/simple_nvm_arbiter_conf.h:
 /Users/jonathanfiene/STM32Cube/Repository/STM32Cube_FW_WBA_V1.6.1/Projects/Common/WPAN/Modules/Flash/simple_nvm_arbiter_common.h:
-../STM32_WPAN/App/p2p_server.h:
-../STM32_WPAN/App/p2p_server_app.h:
+../STM32_WPAN/App/system.h:
+../STM32_WPAN/App/system_app.h:
+../STM32_WPAN/App/control.h:
+../STM32_WPAN/App/control_app.h:
