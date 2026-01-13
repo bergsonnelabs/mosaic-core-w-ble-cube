@@ -1,4 +1,0 @@
-/Users/jonathanfiene/STM32Cube/Repository/STM32Cube_FW_WBA_V1.6.1/Middlewares/ST/STM32_WPAN/link_layer/ll_sys/src/ll_sys_startup.c:36:13:ll_sys_event_missed_cb	16	static
-/Users/jonathanfiene/STM32Cube/Repository/STM32Cube_FW_WBA_V1.6.1/Middlewares/ST/STM32_WPAN/link_layer/ll_sys/src/ll_sys_startup.c:46:6:ll_sys_ble_cntrl_init	24	static
-/Users/jonathanfiene/STM32Cube/Repository/STM32Cube_FW_WBA_V1.6.1/Middlewares/ST/STM32_WPAN/link_layer/ll_sys/src/ll_sys_startup.c:79:6:ll_sys_thread_init	8	static
-/Users/jonathanfiene/STM32Cube/Repository/STM32Cube_FW_WBA_V1.6.1/Middlewares/ST/STM32_WPAN/link_layer/ll_sys/src/ll_sys_startup.c:91:13:ll_sys_dependencies_init	16	static

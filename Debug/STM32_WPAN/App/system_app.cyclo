@@ -1,7 +1,0 @@
-../STM32_WPAN/App/system_app.c:106:6:SYSTEM_Notification	1
-../STM32_WPAN/App/system_app.c:201:6:SYSTEM_APP_EvtRx	3
-../STM32_WPAN/App/system_app.c:238:6:SYSTEM_APP_Init	1
-../STM32_WPAN/App/system_app.c:258:13:SYSTEM_Status_SendNotification	2
-../STM32_WPAN/App/system_app.c:282:13:SYSTEM_Battery_SendNotification	2
-../STM32_WPAN/App/system_app.c:306:13:SYSTEM_Charge_SendNotification	2
-../STM32_WPAN/App/system_app.c:330:13:SYSTEM_Debug_SendNotification	2

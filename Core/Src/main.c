@@ -18,6 +18,8 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
+#include "common_blesvc.h"
+#include "system.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -79,7 +81,9 @@ int main(void)
 {
 
   /* USER CODE BEGIN 1 */
-
+	uint8_t i=0;
+	uint8_t payload[1] = {0};
+	SYSTEM_Data_t* battery_data;
   /* USER CODE END 1 */
 
   /* MCU Configuration--------------------------------------------------------*/
@@ -127,8 +131,13 @@ int main(void)
     MX_APPE_Process();
 
     /* USER CODE BEGIN 3 */
+    i++;
+    payload[0] = i;
+    battery_data->p_Payload = (uint8_t*)payload;
+    battery_data->Length = 1;
+    SYSTEM_UpdateValue(SYSTEM_BATTERY, battery_data);
 //    HAL_GPIO_TogglePin(GPIOA,GPIO_PIN_5);
-//    HAL_Delay(100);
+    HAL_Delay(100);
 
   }
   /* USER CODE END 3 */

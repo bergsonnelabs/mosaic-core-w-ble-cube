@@ -1,3 +1,0 @@
-../STM32_WPAN/App/system.c:133:30:SYSTEM_EventHandler	17
-../STM32_WPAN/App/system.c:427:6:SYSTEM_Init	6
-../STM32_WPAN/App/system.c:606:12:SYSTEM_UpdateValue	9
