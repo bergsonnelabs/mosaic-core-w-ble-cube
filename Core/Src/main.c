@@ -132,11 +132,12 @@ int main(void)
 
     /* USER CODE BEGIN 3 */
     i++;
+    if(i>100){ i=0; }
     payload[0] = i;
     battery_data->p_Payload = (uint8_t*)payload;
     battery_data->Length = 1;
     SYSTEM_UpdateValue(SYSTEM_BATTERY, battery_data);
-//    HAL_GPIO_TogglePin(GPIOA,GPIO_PIN_5);
+    HAL_GPIO_TogglePin(GPIOA,GPIO_PIN_5);
     HAL_Delay(100);
 
   }
