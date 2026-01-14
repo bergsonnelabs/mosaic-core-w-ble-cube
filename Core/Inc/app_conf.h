@@ -281,11 +281,11 @@ typedef enum
  * Low power level(CFG_LPM_LEVEL) above 1 will disable LOG.
  * Standby low power mode(CFG_LPM_STDBY_SUPPORTED) above 0 will disable LOG.
  */
-#define CFG_LOG_SUPPORTED           (1U)
+#define CFG_LOG_SUPPORTED           (0U)
 
 /* Usart used by LOG */
-extern UART_HandleTypeDef           huart1;
-#define LOG_UART_HANDLER            huart1
+extern UART_HandleTypeDef           hlpuart1;
+#define LOG_UART_HANDLER            hlpuart1
 
 /* Configure Log display settings */
 #define CFG_LOG_INSERT_COLOR_INSIDE_THE_TRACE       (0U)

@@ -6,24 +6,24 @@
 # Add inputs and outputs from these tool invocations to the build variables 
 C_SRCS += \
 ../STM32_WPAN/App/app_ble.c \
-../STM32_WPAN/App/control.c \
-../STM32_WPAN/App/control_app.c \
-../STM32_WPAN/App/system.c \
-../STM32_WPAN/App/system_app.c 
+../STM32_WPAN/App/s1.c \
+../STM32_WPAN/App/s1_app.c \
+../STM32_WPAN/App/s2.c \
+../STM32_WPAN/App/s2_app.c 
 
 OBJS += \
 ./STM32_WPAN/App/app_ble.o \
-./STM32_WPAN/App/control.o \
-./STM32_WPAN/App/control_app.o \
-./STM32_WPAN/App/system.o \
-./STM32_WPAN/App/system_app.o 
+./STM32_WPAN/App/s1.o \
+./STM32_WPAN/App/s1_app.o \
+./STM32_WPAN/App/s2.o \
+./STM32_WPAN/App/s2_app.o 
 
 C_DEPS += \
 ./STM32_WPAN/App/app_ble.d \
-./STM32_WPAN/App/control.d \
-./STM32_WPAN/App/control_app.d \
-./STM32_WPAN/App/system.d \
-./STM32_WPAN/App/system_app.d 
+./STM32_WPAN/App/s1.d \
+./STM32_WPAN/App/s1_app.d \
+./STM32_WPAN/App/s2.d \
+./STM32_WPAN/App/s2_app.d 
 
 
 # Each subdirectory must supply rules for building sources it contributes
@@ -33,7 +33,7 @@ STM32_WPAN/App/%.o STM32_WPAN/App/%.su STM32_WPAN/App/%.cyclo: ../STM32_WPAN/App
 clean: clean-STM32_WPAN-2f-App
 
 clean-STM32_WPAN-2f-App:
-	-$(RM) ./STM32_WPAN/App/app_ble.cyclo ./STM32_WPAN/App/app_ble.d ./STM32_WPAN/App/app_ble.o ./STM32_WPAN/App/app_ble.su ./STM32_WPAN/App/control.cyclo ./STM32_WPAN/App/control.d ./STM32_WPAN/App/control.o ./STM32_WPAN/App/control.su ./STM32_WPAN/App/control_app.cyclo ./STM32_WPAN/App/control_app.d ./STM32_WPAN/App/control_app.o ./STM32_WPAN/App/control_app.su ./STM32_WPAN/App/system.cyclo ./STM32_WPAN/App/system.d ./STM32_WPAN/App/system.o ./STM32_WPAN/App/system.su ./STM32_WPAN/App/system_app.cyclo ./STM32_WPAN/App/system_app.d ./STM32_WPAN/App/system_app.o ./STM32_WPAN/App/system_app.su
+	-$(RM) ./STM32_WPAN/App/app_ble.cyclo ./STM32_WPAN/App/app_ble.d ./STM32_WPAN/App/app_ble.o ./STM32_WPAN/App/app_ble.su ./STM32_WPAN/App/s1.cyclo ./STM32_WPAN/App/s1.d ./STM32_WPAN/App/s1.o ./STM32_WPAN/App/s1.su ./STM32_WPAN/App/s1_app.cyclo ./STM32_WPAN/App/s1_app.d ./STM32_WPAN/App/s1_app.o ./STM32_WPAN/App/s1_app.su ./STM32_WPAN/App/s2.cyclo ./STM32_WPAN/App/s2.d ./STM32_WPAN/App/s2.o ./STM32_WPAN/App/s2.su ./STM32_WPAN/App/s2_app.cyclo ./STM32_WPAN/App/s2_app.d ./STM32_WPAN/App/s2_app.o ./STM32_WPAN/App/s2_app.su
 
 .PHONY: clean-STM32_WPAN-2f-App
 

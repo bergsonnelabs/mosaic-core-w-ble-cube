@@ -69,13 +69,14 @@ extern "C" {
 void Error_Handler(void);
 void MX_RAMCFG_Init(void);
 void MX_RTC_Init(void);
-void MX_USART1_UART_Init(void);
 void MX_ADC4_Init(void);
 void MX_CRC_Init(void);
 void MX_RNG_Init(void);
 void MX_ICACHE_Init(void);
+void MX_LPUART1_UART_Init(void);
 
 /* USER CODE BEGIN EFP */
+void ble_update_s2_c1(uint8_t value);
 
 /* USER CODE END EFP */
 

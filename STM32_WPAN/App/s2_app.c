@@ -1,13 +1,13 @@
 /* USER CODE BEGIN Header */
 /**
   ******************************************************************************
-  * @file    Control_app.c
+  * @file    s2_app.c
   * @author  MCD Application Team
-  * @brief   Control_app application definition.
+  * @brief   s2_app application definition.
   ******************************************************************************
   * @attention
   *
-  * Copyright (c) 2025 STMicroelectronics.
+  * Copyright (c) 2026 STMicroelectronics.
   * All rights reserved.
   *
   * This software is licensed under terms that can be found in the LICENSE file
@@ -26,8 +26,8 @@
 #include "ll_sys_if.h"
 #include "dbg_trace.h"
 #include "ble.h"
-#include "control_app.h"
-#include "control.h"
+#include "s2_app.h"
+#include "s2.h"
 #include "stm32_rtos.h"
 
 /* Private includes ----------------------------------------------------------*/
@@ -42,22 +42,22 @@
 
 typedef enum
 {
-  Mode_NOTIFICATION_OFF,
-  Mode_NOTIFICATION_ON,
+  C1_NOTIFICATION_OFF,
+  C1_NOTIFICATION_ON,
   /* USER CODE BEGIN Service2_APP_SendInformation_t */
 
   /* USER CODE END Service2_APP_SendInformation_t */
-  CONTROL_APP_SENDINFORMATION_LAST
-} CONTROL_APP_SendInformation_t;
+  S2_APP_SENDINFORMATION_LAST
+} S2_APP_SendInformation_t;
 
 typedef struct
 {
-  CONTROL_APP_SendInformation_t     Mode_Notification_Status;
+  S2_APP_SendInformation_t     C1_Notification_Status;
   /* USER CODE BEGIN Service2_APP_Context_t */
 
   /* USER CODE END Service2_APP_Context_t */
   uint16_t              ConnectionHandle;
-} CONTROL_APP_Context_t;
+} S2_APP_Context_t;
 
 /* Private defines -----------------------------------------------------------*/
 /* USER CODE BEGIN PD */
@@ -75,23 +75,23 @@ typedef struct
 /* USER CODE END PM */
 
 /* Private variables ---------------------------------------------------------*/
-static CONTROL_APP_Context_t CONTROL_APP_Context;
+static S2_APP_Context_t S2_APP_Context;
 
-uint8_t a_CONTROL_UpdateCharData[247];
+uint8_t a_S2_UpdateCharData[247];
 
 /* USER CODE BEGIN PV */
 
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
-static void CONTROL_Mode_SendNotification(void);
+static void S2_C1_SendNotification(void);
 
 /* USER CODE BEGIN PFP */
 
 /* USER CODE END PFP */
 
 /* Functions Definition ------------------------------------------------------*/
-void CONTROL_Notification(CONTROL_NotificationEvt_t *p_Notification)
+void S2_Notification(S2_NotificationEvt_t *p_Notification)
 {
   /* USER CODE BEGIN Service2_Notification_1 */
 
@@ -102,70 +102,30 @@ void CONTROL_Notification(CONTROL_NotificationEvt_t *p_Notification)
 
     /* USER CODE END Service2_Notification_Service2_EvtOpcode */
 
-    case CONTROL_MODE_READ_EVT:
+    case S2_C1_READ_EVT:
       /* USER CODE BEGIN Service2Char1_READ_EVT */
 
       /* USER CODE END Service2Char1_READ_EVT */
       break;
 
-    case CONTROL_MODE_WRITE_NO_RESP_EVT:
+    case S2_C1_WRITE_NO_RESP_EVT:
       /* USER CODE BEGIN Service2Char1_WRITE_NO_RESP_EVT */
+
+    	ble_update_s2_c1(p_Notification->DataTransfered.p_Payload[0]);
 
       /* USER CODE END Service2Char1_WRITE_NO_RESP_EVT */
       break;
 
-    case CONTROL_MODE_NOTIFY_ENABLED_EVT:
+    case S2_C1_NOTIFY_ENABLED_EVT:
       /* USER CODE BEGIN Service2Char1_NOTIFY_ENABLED_EVT */
 
       /* USER CODE END Service2Char1_NOTIFY_ENABLED_EVT */
       break;
 
-    case CONTROL_MODE_NOTIFY_DISABLED_EVT:
+    case S2_C1_NOTIFY_DISABLED_EVT:
       /* USER CODE BEGIN Service2Char1_NOTIFY_DISABLED_EVT */
 
       /* USER CODE END Service2Char1_NOTIFY_DISABLED_EVT */
-      break;
-
-    case CONTROL_LEDS_WRITE_NO_RESP_EVT:
-      /* USER CODE BEGIN Service2Char2_WRITE_NO_RESP_EVT */
-
-      /* USER CODE END Service2Char2_WRITE_NO_RESP_EVT */
-      break;
-
-    case CONTROL_TRANSIENT_ID_WRITE_NO_RESP_EVT:
-      /* USER CODE BEGIN Service2Char3_WRITE_NO_RESP_EVT */
-
-      /* USER CODE END Service2Char3_WRITE_NO_RESP_EVT */
-      break;
-
-    case CONTROL_TRANSIENT_AMPLITUDE_WRITE_NO_RESP_EVT:
-      /* USER CODE BEGIN Service2Char4_WRITE_NO_RESP_EVT */
-
-      /* USER CODE END Service2Char4_WRITE_NO_RESP_EVT */
-      break;
-
-    case CONTROL_TRANSIENT_TRIGGER_WRITE_NO_RESP_EVT:
-      /* USER CODE BEGIN Service2Char5_WRITE_NO_RESP_EVT */
-
-      /* USER CODE END Service2Char5_WRITE_NO_RESP_EVT */
-      break;
-
-    case CONTROL_TEXTURE_ID_WRITE_NO_RESP_EVT:
-      /* USER CODE BEGIN Service2Char6_WRITE_NO_RESP_EVT */
-
-      /* USER CODE END Service2Char6_WRITE_NO_RESP_EVT */
-      break;
-
-    case CONTROL_TEXTURE_AMPLITUDE_WRITE_NO_RESP_EVT:
-      /* USER CODE BEGIN Service2Char7_WRITE_NO_RESP_EVT */
-
-      /* USER CODE END Service2Char7_WRITE_NO_RESP_EVT */
-      break;
-
-    case CONTROL_TEXTURE_PLAY_WRITE_NO_RESP_EVT:
-      /* USER CODE BEGIN Service2Char8_WRITE_NO_RESP_EVT */
-
-      /* USER CODE END Service2Char8_WRITE_NO_RESP_EVT */
       break;
 
     default:
@@ -180,7 +140,7 @@ void CONTROL_Notification(CONTROL_NotificationEvt_t *p_Notification)
   return;
 }
 
-void CONTROL_APP_EvtRx(CONTROL_APP_ConnHandleNotEvt_t *p_Notification)
+void S2_APP_EvtRx(S2_APP_ConnHandleNotEvt_t *p_Notification)
 {
   /* USER CODE BEGIN Service2_APP_EvtRx_1 */
 
@@ -191,13 +151,13 @@ void CONTROL_APP_EvtRx(CONTROL_APP_ConnHandleNotEvt_t *p_Notification)
     /* USER CODE BEGIN Service2_APP_EvtRx_Service2_EvtOpcode */
 
     /* USER CODE END Service2_APP_EvtRx_Service2_EvtOpcode */
-    case CONTROL_CONN_HANDLE_EVT :
+    case S2_CONN_HANDLE_EVT :
       /* USER CODE BEGIN Service2_APP_CONN_HANDLE_EVT */
 
       /* USER CODE END Service2_APP_CONN_HANDLE_EVT */
       break;
 
-    case CONTROL_DISCON_HANDLE_EVT :
+    case S2_DISCON_HANDLE_EVT :
       /* USER CODE BEGIN Service2_APP_DISCON_HANDLE_EVT */
 
       /* USER CODE END Service2_APP_DISCON_HANDLE_EVT */
@@ -217,10 +177,10 @@ void CONTROL_APP_EvtRx(CONTROL_APP_ConnHandleNotEvt_t *p_Notification)
   return;
 }
 
-void CONTROL_APP_Init(void)
+void S2_APP_Init(void)
 {
-  UNUSED(CONTROL_APP_Context);
-  CONTROL_Init();
+  UNUSED(S2_APP_Context);
+  S2_Init();
 
   /* USER CODE BEGIN Service2_APP_Init */
 
@@ -237,21 +197,21 @@ void CONTROL_APP_Init(void)
  * LOCAL FUNCTIONS
  *
  *************************************************************/
-__USED void CONTROL_Mode_SendNotification(void) /* Property Notification */
+__USED void S2_C1_SendNotification(void) /* Property Notification */
 {
-  CONTROL_APP_SendInformation_t notification_on_off = Mode_NOTIFICATION_OFF;
-  CONTROL_Data_t control_notification_data;
+  S2_APP_SendInformation_t notification_on_off = C1_NOTIFICATION_OFF;
+  S2_Data_t s2_notification_data;
 
-  control_notification_data.p_Payload = (uint8_t*)a_CONTROL_UpdateCharData;
-  control_notification_data.Length = 0;
+  s2_notification_data.p_Payload = (uint8_t*)a_S2_UpdateCharData;
+  s2_notification_data.Length = 0;
 
   /* USER CODE BEGIN Service2Char1_NS_1 */
 
   /* USER CODE END Service2Char1_NS_1 */
 
-  if (notification_on_off != Mode_NOTIFICATION_OFF)
+  if (notification_on_off != C1_NOTIFICATION_OFF)
   {
-    CONTROL_UpdateValue(CONTROL_MODE, &control_notification_data);
+    S2_UpdateValue(S2_C1, &s2_notification_data);
   }
 
   /* USER CODE BEGIN Service2Char1_NS_Last */

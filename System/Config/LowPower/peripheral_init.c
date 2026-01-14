@@ -32,6 +32,7 @@
 /* USER CODE END Includes */
 
 /* External variables --------------------------------------------------------*/
+extern UART_HandleTypeDef hlpuart1;
 extern RAMCFG_HandleTypeDef hramcfg_SRAM1;
 extern RNG_HandleTypeDef hrng;
 
@@ -63,12 +64,14 @@ void MX_StandbyExit_PeripheralInit(void)
     assert_param(0);
   }
 
+  memset(&hlpuart1, 0, sizeof(hlpuart1));
   memset(&hramcfg_SRAM1, 0, sizeof(hramcfg_SRAM1));
   memset(&hrng, 0, sizeof(hrng));
 
   MX_RAMCFG_Init();
   MX_RNG_Init();
   MX_ICACHE_Init();
+  MX_LPUART1_UART_Init();
   CRCCTRL_Init();
 #if (USE_TEMPERATURE_BASED_RADIO_CALIBRATION == 1)
   ADCCTRL_Init();

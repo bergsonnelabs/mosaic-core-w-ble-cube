@@ -1,13 +1,13 @@
 /* USER CODE BEGIN Header */
 /**
   ******************************************************************************
-  * @file    Control.h
+  * @file    s2.h
   * @author  MCD Application Team
-  * @brief   Header for Control.c
+  * @brief   Header for s2.c
   ******************************************************************************
   * @attention
   *
-  * Copyright (c) 2025 STMicroelectronics.
+  * Copyright (c) 2026 STMicroelectronics.
   * All rights reserved.
   *
   * This software is licensed under terms that can be found in the LICENSE file
@@ -19,8 +19,8 @@
 /* USER CODE END Header */
 
 /* Define to prevent recursive inclusion -------------------------------------*/
-#ifndef CONTROL_H
-#define CONTROL_H
+#ifndef S2_H
+#define S2_H
 
 #ifdef __cplusplus
 extern "C" {
@@ -39,38 +39,24 @@ extern "C" {
 /* Exported types ------------------------------------------------------------*/
 typedef enum
 {
-  CONTROL_MODE,
-  CONTROL_LEDS,
-  CONTROL_TRANSIENT_ID,
-  CONTROL_TRANSIENT_AMPLITUDE,
-  CONTROL_TRANSIENT_TRIGGER,
-  CONTROL_TEXTURE_ID,
-  CONTROL_TEXTURE_AMPLITUDE,
-  CONTROL_TEXTURE_PLAY,
+  S2_C1,
   /* USER CODE BEGIN Service2_CharOpcode_t */
 
   /* USER CODE END Service2_CharOpcode_t */
-  CONTROL_CHAROPCODE_LAST
-} CONTROL_CharOpcode_t;
+  S2_CHAROPCODE_LAST
+} S2_CharOpcode_t;
 
 typedef enum
 {
-  CONTROL_MODE_READ_EVT,
-  CONTROL_MODE_WRITE_NO_RESP_EVT,
-  CONTROL_MODE_NOTIFY_ENABLED_EVT,
-  CONTROL_MODE_NOTIFY_DISABLED_EVT,
-  CONTROL_LEDS_WRITE_NO_RESP_EVT,
-  CONTROL_TRANSIENT_ID_WRITE_NO_RESP_EVT,
-  CONTROL_TRANSIENT_AMPLITUDE_WRITE_NO_RESP_EVT,
-  CONTROL_TRANSIENT_TRIGGER_WRITE_NO_RESP_EVT,
-  CONTROL_TEXTURE_ID_WRITE_NO_RESP_EVT,
-  CONTROL_TEXTURE_AMPLITUDE_WRITE_NO_RESP_EVT,
-  CONTROL_TEXTURE_PLAY_WRITE_NO_RESP_EVT,
+  S2_C1_READ_EVT,
+  S2_C1_WRITE_NO_RESP_EVT,
+  S2_C1_NOTIFY_ENABLED_EVT,
+  S2_C1_NOTIFY_DISABLED_EVT,
   /* USER CODE BEGIN Service2_OpcodeEvt_t */
 
   /* USER CODE END Service2_OpcodeEvt_t */
-  CONTROL_BOOT_REQUEST_EVT
-} CONTROL_OpcodeEvt_t;
+  S2_BOOT_REQUEST_EVT
+} S2_OpcodeEvt_t;
 
 typedef struct
 {
@@ -80,19 +66,19 @@ typedef struct
   /* USER CODE BEGIN Service2_Data_t */
 
   /* USER CODE END Service2_Data_t */
-} CONTROL_Data_t;
+} S2_Data_t;
 
 typedef struct
 {
-  CONTROL_OpcodeEvt_t       EvtOpcode;
-  CONTROL_Data_t             DataTransfered;
+  S2_OpcodeEvt_t       EvtOpcode;
+  S2_Data_t             DataTransfered;
   uint16_t                ConnectionHandle;
   uint16_t                AttributeHandle;
   uint8_t                 ServiceInstance;
   /* USER CODE BEGIN Service2_NotificationEvt_t */
 
   /* USER CODE END Service2_NotificationEvt_t */
-} CONTROL_NotificationEvt_t;
+} S2_NotificationEvt_t;
 
 /* USER CODE BEGIN ET */
 
@@ -114,9 +100,9 @@ typedef struct
 /* USER CODE END EM */
 
 /* Exported functions prototypes ---------------------------------------------*/
-void CONTROL_Init(void);
-void CONTROL_Notification(CONTROL_NotificationEvt_t *p_Notification);
-tBleStatus CONTROL_UpdateValue(CONTROL_CharOpcode_t CharOpcode, CONTROL_Data_t *pData);
+void S2_Init(void);
+void S2_Notification(S2_NotificationEvt_t *p_Notification);
+tBleStatus S2_UpdateValue(S2_CharOpcode_t CharOpcode, S2_Data_t *pData);
 /* USER CODE BEGIN EFP */
 
 /* USER CODE END EFP */
@@ -125,4 +111,4 @@ tBleStatus CONTROL_UpdateValue(CONTROL_CharOpcode_t CharOpcode, CONTROL_Data_t *
 }
 #endif
 
-#endif /*CONTROL_H */
+#endif /*S2_H */

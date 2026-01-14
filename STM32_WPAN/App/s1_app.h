@@ -1,13 +1,13 @@
 /* USER CODE BEGIN Header */
 /**
   ******************************************************************************
-  * @file    System_app.h
+  * @file    s1_app.h
   * @author  MCD Application Team
-  * @brief   Header for System_app.c
+  * @brief   Header for s1_app.c
   ******************************************************************************
   * @attention
   *
-  * Copyright (c) 2025 STMicroelectronics.
+  * Copyright (c) 2026 STMicroelectronics.
   * All rights reserved.
   *
   * This software is licensed under terms that can be found in the LICENSE file
@@ -19,8 +19,8 @@
 /* USER CODE END Header */
 
 /* Define to prevent recursive inclusion -------------------------------------*/
-#ifndef SYSTEM_APP_H
-#define SYSTEM_APP_H
+#ifndef S1_APP_H
+#define S1_APP_H
 
 #ifdef __cplusplus
 extern "C" {
@@ -34,25 +34,25 @@ extern "C" {
 /* Exported types ------------------------------------------------------------*/
 typedef enum
 {
-  SYSTEM_CONN_HANDLE_EVT,
-  SYSTEM_DISCON_HANDLE_EVT,
+  S1_CONN_HANDLE_EVT,
+  S1_DISCON_HANDLE_EVT,
 
   /* USER CODE BEGIN Service1_OpcodeNotificationEvt_t */
 
   /* USER CODE END Service1_OpcodeNotificationEvt_t */
 
-  SYSTEM_LAST_EVT,
-} SYSTEM_APP_OpcodeNotificationEvt_t;
+  S1_LAST_EVT,
+} S1_APP_OpcodeNotificationEvt_t;
 
 typedef struct
 {
-  SYSTEM_APP_OpcodeNotificationEvt_t          EvtOpcode;
+  S1_APP_OpcodeNotificationEvt_t          EvtOpcode;
   uint16_t                                 ConnectionHandle;
 
-  /* USER CODE BEGIN SYSTEM_APP_ConnHandleNotEvt_t */
+  /* USER CODE BEGIN S1_APP_ConnHandleNotEvt_t */
 
-  /* USER CODE END SYSTEM_APP_ConnHandleNotEvt_t */
-} SYSTEM_APP_ConnHandleNotEvt_t;
+  /* USER CODE END S1_APP_ConnHandleNotEvt_t */
+} S1_APP_ConnHandleNotEvt_t;
 /* USER CODE BEGIN ET */
 
 /* USER CODE END ET */
@@ -73,8 +73,8 @@ typedef struct
 /* USER CODE END EM */
 
 /* Exported functions prototypes ---------------------------------------------*/
-void SYSTEM_APP_Init(void);
-void SYSTEM_APP_EvtRx(SYSTEM_APP_ConnHandleNotEvt_t *p_Notification);
+void S1_APP_Init(void);
+void S1_APP_EvtRx(S1_APP_ConnHandleNotEvt_t *p_Notification);
 /* USER CODE BEGIN EFP */
 
 /* USER CODE END EFP */
@@ -83,4 +83,4 @@ void SYSTEM_APP_EvtRx(SYSTEM_APP_ConnHandleNotEvt_t *p_Notification);
 }
 #endif
 
-#endif /*SYSTEM_APP_H */
+#endif /*S1_APP_H */
